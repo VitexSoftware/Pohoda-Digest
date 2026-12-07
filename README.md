@@ -152,6 +152,7 @@ Supported environment variables per app:
 | `DIGEST_SAVETO` | Save output file to this path |
 | `DIGEST_LOCALE` | Digest language, e.g. `cs_CZ.UTF-8` or `en_US.UTF-8` |
 | `DIGEST_ITEMS_LIMIT` | Default max. items listed per section (`0` = unlimited) |
+| `DIGEST_MODULES` | Comma separated module ids to include (empty = all); replaces the former `MODULES` |
 
 ## See also
 
