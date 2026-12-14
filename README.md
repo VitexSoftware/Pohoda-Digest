@@ -149,10 +149,13 @@ Supported environment variables per app:
 | `THEME` | Report theme (`bootstrap` or `email`) |
 | `DIGEST_MAILTO` | Send digest to this address |
 | `OUTPUT_FORMAT` | `html`, `md`, or `pdf` |
-| `DIGEST_SAVETO` | Save output file to this path |
+| `DIGEST_SAVETO` | Save the rendered digest to this path |
+| `RESULT_FILE` | When ending with `.json`: save the MultiFlexi JSON report here (otherwise a fallback for `DIGEST_SAVETO`) |
 | `DIGEST_LOCALE` | Digest language, e.g. `cs_CZ.UTF-8` or `en_US.UTF-8` |
 | `DIGEST_ITEMS_LIMIT` | Default max. items listed per section (`0` = unlimited) |
 | `DIGEST_MODULES` | Comma separated module ids to include (empty = all); replaces the former `MODULES` |
+
+Both the digest and the JSON report ([report schema](https://multiflexi.eu/schema/report.json)) are stored as job artifacts. Relative file names are placed into the MultiFlexi temporary directory.
 
 ## See also
 

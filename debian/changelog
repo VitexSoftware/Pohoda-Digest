@@ -1,3 +1,11 @@
+pohoda-digest (1.4.0) unstable; urgency=medium
+
+  * Write a MultiFlexi JSON report to RESULT_FILE, the digest itself goes to
+    DIGEST_SAVETO
+  * MultiFlexi app definitions: store both digest and JSON report as artifacts
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Mon, 14 Dec 2026 09:48:32 +0100
+
 pohoda-digest (1.3.0) unstable; urgency=medium
 
   * Debtors overview: provide invoice contact phone

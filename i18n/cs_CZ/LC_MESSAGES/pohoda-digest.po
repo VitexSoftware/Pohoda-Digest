@@ -30,3 +30,14 @@ msgstr "Uloženo do %s"
 msgid "Email sending failed: %s"
 msgstr "Odeslání e-mailu selhalo: %s"
 
+msgid "Cannot save to %s"
+msgstr "Nelze uložit do %s"
+
+msgid "Digest for period %s - %s generated"
+msgstr "Digest za období %s - %s vygenerován"
+
+msgid "failed modules: %s"
+msgstr "selhané moduly: %s"
+
+msgid "data may be incomplete, mServer read errors: %d"
+msgstr "data mohou být neúplná, chyby čtení z mServeru: %d"

@@ -36,6 +36,11 @@ class PohodaDataProvider implements DataProviderInterface
     private array $connectionInfo;
 
     /**
+     * @var array<int, string> Fetch errors swallowed so the digest can be still rendered
+     */
+    private static array $fetchErrors = [];
+
+    /**
      * @param array<string, mixed> $config Connection config: url, username, password, ico
      */
     public function __construct(array $config = [])
@@ -294,7 +299,7 @@ class PohodaDataProvider implements DataProviderInterface
                 array_values($raw),
             );
         } catch (\Exception $e) {
-            error_log('Pohoda invoice fetch error: '.$e->getMessage());
+            self::logFetchError('Pohoda invoice fetch error: '.$e->getMessage());
 
             return [];
         }
@@ -319,7 +324,7 @@ class PohodaDataProvider implements DataProviderInterface
 
             return array_map(self::normalizeBank(...), array_values($raw));
         } catch (\Exception $e) {
-            error_log('Pohoda bank transactions fetch error: '.$e->getMessage());
+            self::logFetchError('Pohoda bank transactions fetch error: '.$e->getMessage());
 
             return [];
         }
@@ -344,7 +349,7 @@ class PohodaDataProvider implements DataProviderInterface
 
             return array_map(self::normalizeContact(...), array_values($raw));
         } catch (\Exception $e) {
-            error_log('Pohoda contacts fetch error: '.$e->getMessage());
+            self::logFetchError('Pohoda contacts fetch error: '.$e->getMessage());
 
             return [];
         }
@@ -369,7 +374,7 @@ class PohodaDataProvider implements DataProviderInterface
 
             return array_map(self::normalizeProduct(...), array_values($raw));
         } catch (\Exception $e) {
-            error_log('Pohoda products fetch error: '.$e->getMessage());
+            self::logFetchError('Pohoda products fetch error: '.$e->getMessage());
 
             return [];
         }
@@ -668,5 +673,21 @@ class PohodaDataProvider implements DataProviderInterface
             'faktura', 'invoice' => DataProviderInterface::DOCUMENT_TYPE_INVOICE,
             default => $pohodaType,
         };
+    }
+
+    /**
+     * Errors which occurred while reading data from mServer.
+     *
+     * @return array<int, string>
+     */
+    public function getFetchErrors(): array
+    {
+        return self::$fetchErrors;
+    }
+
+    private static function logFetchError(string $message): void
+    {
+        self::$fetchErrors[] = $message;
+        error_log($message);
     }
 }
